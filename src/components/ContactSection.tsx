@@ -122,7 +122,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselect }) => 
             </dl>
           </div>
 
-          <form onSubmit={handleSubmit} className="lg:col-span-8 bg-surface border border-line rounded-[6px] p-6 sm:p-10">
+          <form onSubmit={handleSubmit} className="relative z-[46] lg:col-span-8 bg-surface border border-line rounded-[6px] p-6 sm:p-10">
             {outcome && (
               <div
                 role={outcome.ok ? 'status' : 'alert'}

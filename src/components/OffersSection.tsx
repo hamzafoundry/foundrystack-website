@@ -44,8 +44,8 @@ export const OffersSection: React.FC<OffersSectionProps> = ({ onContact }) => {
 
   return (
     <section id="offers" className="offers">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-        <h2 className="type-heading text-[clamp(2rem,3.8vw,3.1rem)] max-w-[15em] text-balance">{o.title}</h2>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-[88px]">
+        <h2 className="type-heading text-[clamp(1.875rem,3.2vw,2.75rem)] max-w-[15em] text-balance">{o.title}</h2>
         <p className="mt-4 text-lg leading-relaxed text-white/80 max-w-[36em]">{o.subtitle}</p>
 
         {/* Empty in the pre-built HTML; index.css keeps its space while the offer is on. data-nosnippet: not for Google previews */}
@@ -116,7 +116,7 @@ export const OffersSection: React.FC<OffersSectionProps> = ({ onContact }) => {
                 </ul>
 
                 <div className="mt-auto">
-                  {id === 'pro' && <p className="mb-4 text-sm leading-normal text-ink-2">{o.proNote}</p>}
+                  {id === 'pro' && <p className="mb-3 text-[15px] leading-normal text-ink-2">{o.proNote}</p>}
                   <a href="#contact" onClick={onContact} className={`block text-center ${recommended ? 'svc-cta-primary' : 'svc-cta-secondary'}`}>
                     {o.button}
                   </a>
@@ -126,7 +126,7 @@ export const OffersSection: React.FC<OffersSectionProps> = ({ onContact }) => {
           })}
         </div>
 
-        <div className="mt-8 grid gap-2.5 max-w-[62em] text-sm leading-relaxed text-white/75">
+        <div className="mt-8 grid gap-2.5 max-w-[62em] text-[15px] leading-relaxed text-white/75">
           <p className="text-base text-white">{o.addOns}</p>
           {offerOn && (
             <div data-nosnippet="">

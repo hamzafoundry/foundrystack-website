@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onDiscussProject, onSeeOffers }) => 
           'radial-gradient(900px 520px at 76% 50%, rgba(29,78,160,0.36) 0%, rgba(10,20,36,0) 70%), radial-gradient(700px 400px at 8% 110%, rgba(110,92,255,0.13) 0%, rgba(10,20,36,0) 70%)',
       }}
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 lg:pt-44 pb-8 lg:pb-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 lg:pt-[136px] pb-8 lg:pb-32">
         {/* The message never shares space with anything that moves */}
         <div className="max-w-[38rem] lg:max-w-[min(38rem,calc(50vw-5rem))]">
           {/* Empty in the pre-built HTML; index.css keeps its space while the offer is on, so nothing jumps */}
@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onDiscussProject, onSeeOffers }) => 
               </a>
             )}
           </div>
-          <h1 className="type-display text-white text-[clamp(2.5rem,5.2vw,4.5rem)] text-balance">{h.headlinePrefix}</h1>
+          <h1 className="type-display text-white text-[clamp(2.5rem,4.4vw,4rem)] text-balance">{h.headlinePrefix}</h1>
           <p className="mt-7 text-lg sm:text-xl text-white/80 leading-relaxed max-w-[34rem]">{h.copy}</p>
           <button
             type="button"

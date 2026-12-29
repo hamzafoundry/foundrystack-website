@@ -145,14 +145,23 @@
   line-height: 1.2;
 }
 
+/* These headlines are much longer: a smaller size keeps the button on the first screen of a laptop */
+@media (min-width: 1024px) {
+  #home h1:is(:lang(es), :lang(fr), :lang(pt)) {
+    font-size: clamp(2.5rem, 3.3vw, 3.25rem);
+  }
+}
+
 /* ------------------------------------------------------------------
    The AI & automation card.
    Shared motion token: 220ms cubic-bezier(.2,.8,.2,1) for every hover.
    In a layer so Tailwind utilities on the same elements still win.
    ------------------------------------------------------------------ */
 @layer components {
+  /* z-index: above the snow (45), below the menu (50), like the offer cards */
   .svc-card {
     position: relative;
+    z-index: 46;
     display: flex;
     flex-direction: column;
     padding: 28px;
@@ -178,7 +187,7 @@
 
   @media (min-width: 1024px) {
     .svc-card {
-      padding: 48px;
+      padding: 40px;
     }
   }
 
@@ -224,7 +233,7 @@
     border-radius: 6px;
     background: #0a1424;
     color: rgba(255, 255, 255, 0.62);
-    font-size: 13px;
+    font-size: 14px;
     text-decoration: line-through;
     text-decoration-color: rgba(255, 255, 255, 0.45);
   }
@@ -247,7 +256,7 @@
     border-radius: 999px;
     background: var(--color-brand);
     color: #fff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
   }
 
@@ -361,8 +370,8 @@
     display: grid;
     gap: 18px;
     margin-top: 20px;
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.5;
     color: var(--color-ink-2);
   }
 
@@ -370,7 +379,7 @@
   .start-steps b {
     display: block;
     color: var(--color-ink);
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .how-steps {
@@ -403,7 +412,7 @@
     padding-top: 18px;
     border-top: 1px solid var(--color-line);
     color: var(--color-ink-2);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
 
@@ -514,7 +523,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 32px;
+    padding: 28px;
     border: 1px solid var(--color-line);
     border-radius: 6px;
     background: var(--color-surface);
@@ -545,16 +554,17 @@
 
   .offer-price {
     min-height: 92px;
-    margin-top: 24px;
+    margin-top: 16px;
   }
 
   .offer-on .offer-price {
-    min-height: 116px;
+    min-height: 108px;
   }
 
   .offer-was {
     color: var(--color-ink-3);
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   .offer-was s {
@@ -562,7 +572,11 @@
   }
 
   .offer-now {
-    font-size: 2.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    font-size: 2.625rem;
     font-weight: 800;
     font-variation-settings: "wdth" 112;
     letter-spacing: -0.01em;
@@ -570,9 +584,9 @@
   }
 
   .offer-now small {
-    margin-inline-start: 8px;
+    line-height: 1.5;
     color: var(--color-ink-2);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     font-variation-settings: "wdth" 100;
     letter-spacing: 0;
@@ -585,13 +599,13 @@
 
   .offer-list {
     display: grid;
-    gap: 11px;
-    margin: 20px 0 24px;
-    padding-top: 20px;
+    gap: 7px;
+    margin: 16px 0 18px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-line);
     color: var(--color-ink-2);
-    font-size: 15px;
-    line-height: 1.4;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   .offer-list li {
@@ -604,7 +618,7 @@
     flex: none;
     width: 6px;
     height: 6px;
-    margin-top: 7px;
+    margin-top: 9px;
     background: var(--color-brand);
   }
 
@@ -614,11 +628,62 @@
     }
   }
 
-  @media (max-width: 639px) {
+  .offer-card a {
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+
+  /* The outlined buttons have a 1px border: same room for the text as the filled one */
+  .offer-card .svc-cta-secondary {
+    padding-inline: 11px;
+  }
+
+  /* Longer languages: keep the whole card on a laptop screen without smaller text */
+  @media (min-width: 1200px) {
+    .offer-card:is(:lang(de), :lang(es), :lang(fr), :lang(pt)) a {
+      padding-block: 10px;
+      line-height: 1.25;
+    }
+
+    .offer-card:lang(pt) {
+      font-variation-settings: "wdth" 92;
+    }
+
+    .offer-card:lang(es) {
+      font-variation-settings: "wdth" 84;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .offer-on .offer-price {
+      min-height: 128px;
+    }
+
     .offer-now small {
-      display: block;
-      margin: 6px 0 0;
-      line-height: 1.4;
+      flex-basis: 100%;
+      margin-top: 4px;
+    }
+
+    .offer-card a {
+      padding-inline: 8px;
+      font-size: 15px;
+    }
+
+    .offer-card .svc-cta-secondary {
+      padding-inline: 7px;
+    }
+  }
+
+  /* Widths where the English monthly price takes two lines */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .offer-on .offer-price {
+      min-height: 152px;
+    }
+  }
+
+  @media (max-width: 385px) {
+    .offer-on .offer-card:not(:last-child) .offer-price {
+      min-height: 152px;
     }
   }
 
@@ -631,8 +696,10 @@
     pointer-events: none;
   }
 
-  /* ---------------- Examples: before -> after strips ---------------- */
+  /* ---------------- Examples: before -> after strips (above the snow, below the menu) ---------------- */
   .ex-strip {
+    position: relative;
+    z-index: 46;
     padding: 24px;
     border-radius: 6px;
     background: var(--color-ground);

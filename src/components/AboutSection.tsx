@@ -13,7 +13,7 @@ export const AboutSection: React.FC = () => {
     <section id="about" className="py-24 md:py-32 bg-surface border-t border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
         <div className="lg:col-span-7">
-          <h2 className="type-heading text-[clamp(2rem,3.8vw,3.1rem)] text-ink text-balance">{a.title}</h2>
+          <h2 className="type-heading text-[clamp(1.875rem,3.2vw,2.75rem)] text-ink text-balance">{a.title}</h2>
           <p className="mt-8 text-xl text-ink leading-relaxed font-medium max-w-[52ch]">{a.lead}</p>
           <div className="mt-5 space-y-4 text-lg text-ink-2 leading-relaxed max-w-[58ch]">
             <p>{a.p2}</p>

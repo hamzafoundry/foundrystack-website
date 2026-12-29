@@ -11,7 +11,7 @@ interface SectionHeaderProps {
 export const SectionHeader: React.FC<SectionHeaderProps> = ({ title, description, tone = 'light', children }) => (
   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-end mb-14 md:mb-16">
     <h2
-      className={`md:col-span-7 type-heading text-[clamp(2rem,3.8vw,3.1rem)] text-balance ${
+      className={`md:col-span-7 type-heading text-[clamp(1.875rem,3.2vw,2.75rem)] text-balance ${
         tone === 'dark' ? 'text-white' : 'text-ink'
       }`}
     >

@@ -21,7 +21,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onVideoCall, o
   const s = t.services;
 
   return (
-    <section id="services" className="py-24 md:py-32">
+    <section id="services" className="py-24 md:py-32 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader title={s.title} description={s.intro} />
 
@@ -36,7 +36,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onVideoCall, o
                 <span className="svc-glyph" aria-hidden="true">
                   <AgentGlyph shape="orbit" active spin={!calm} />
                 </span>
-                <h3 className="type-heading text-ink min-w-0 text-[clamp(1.7rem,3vw,2.4rem)]">{s.cardTitle}</h3>
+                <h3 className="type-heading text-ink min-w-0 text-[clamp(1.7rem,3vw,2.125rem)]">{s.cardTitle}</h3>
               </div>
               <p className="mt-6 text-ink-2 leading-relaxed text-lg">{s.problem}</p>
               <p className="mt-3 text-ink leading-relaxed font-medium text-xl">{s.whatWeDo}</p>
@@ -49,8 +49,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onVideoCall, o
             <div className="flex flex-col gap-7">
               <ul className="grid grid-cols-1 gap-y-3">
                 {s.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-[15px] text-ink-2 leading-snug">
-                    <span className="mt-[7px] w-1.5 h-1.5 bg-brand flex-shrink-0" aria-hidden="true" />
+                  <li key={feature} className="flex gap-3 text-ink-2 leading-normal">
+                    <span className="mt-[9px] w-1.5 h-1.5 bg-brand flex-shrink-0" aria-hidden="true" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -68,7 +68,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onVideoCall, o
 
               <div className="svc-custom">
                 <h4 className="type-heading text-[19px]">{s.custom.title}</h4>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/80">{s.custom.text}</p>
+                <p className="mt-2 leading-normal text-white/80">{s.custom.text}</p>
                 <a href="#contact" onClick={onCustomPlan}>
                   {s.custom.link}
                 </a>
