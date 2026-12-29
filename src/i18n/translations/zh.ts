@@ -78,7 +78,7 @@ export const zh: Translations = {
     subtitle: "面向房地产的潜在客户系统。从小处开始，准备好后再升级。",
     banner: "新年优惠：安装费和前 12 个月均享 20% 折扣，仅限前 10 位客户，截至 {date}。",
     spots: { other: "仅剩 {n} 个名额" },
-    recommended: "推荐",
+    labels: { starter: "入门首选", growth: "最受欢迎", pro: "功能最全" },
     standardSetup: "标准安装费",
     newYearSetup: "新年安装费",
     oneTimeSetup: "一次性安装费",

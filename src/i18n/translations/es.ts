@@ -95,7 +95,7 @@ export const es: Translations = {
     subtitle: "Sistemas de clientes potenciales para el sector inmobiliario. Empiece con poco y avance cuando esté listo.",
     banner: "Oferta de Año Nuevo: 20% de descuento en la instalación y en sus primeros 12 meses, para los primeros 10 clientes, hasta el {date}.",
     spots: { one: "Queda {n} plaza", other: "Quedan {n} plazas" },
-    recommended: "Recomendado",
+    labels: { starter: "Ideal para empezar", growth: "Más popular", pro: "Más completo" },
     standardSetup: "Instalación estándar",
     newYearSetup: "instalación de Año Nuevo",
     oneTimeSetup: "instalación, pago único",

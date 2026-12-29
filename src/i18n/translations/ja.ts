@@ -86,7 +86,7 @@ export const ja: Translations = {
     subtitle: "不動産向けの見込み客システム。小さく始めて、準備ができたらステップアップできます。",
     banner: "新年特典：初期設定と最初の12か月が20%オフ。先着10名様、{date}まで。",
     spots: { other: "残り{n}枠" },
-    recommended: "おすすめ",
+    labels: { starter: "はじめての方に", growth: "一番人気", pro: "最も充実" },
     standardSetup: "通常の初期設定",
     newYearSetup: "新年価格の初期設定",
     oneTimeSetup: "初期設定（1回のみ）",

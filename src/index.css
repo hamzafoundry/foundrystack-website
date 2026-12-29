@@ -505,9 +505,10 @@
     box-shadow: 0 0 44px -10px rgba(0, 102, 255, 0.8);
   }
 
+  /* 34px between stacked cards: a label never touches the card above */
   .offer-grid {
     display: grid;
-    gap: 24px;
+    gap: 34px;
     align-items: stretch;
     margin-top: 28px;
   }
@@ -550,6 +551,15 @@
     color: #fff;
     font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Starter and Pro: same size as the blue label, the border takes 1px of the padding */
+  .offer-tag-soft {
+    padding: 3px 13px;
+    border: 1px solid #c3cedd;
+    background: #e3e9f1;
+    color: #0f1b2d;
   }
 
   .offer-price {
@@ -624,6 +634,7 @@
 
   @media (min-width: 1024px) {
     .offer-grid {
+      gap: 24px;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

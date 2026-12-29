@@ -95,7 +95,7 @@ export const de: Translations = {
     subtitle: "Lead-Systeme für Immobilien. Fangen Sie klein an und steigen Sie um, wenn Sie bereit sind.",
     banner: "Neujahrsangebot: 20 % Rabatt auf die Einrichtung und Ihre ersten 12 Monate, für die ersten 10 Kunden, bis zum {date}.",
     spots: { one: "Noch {n} Platz frei", other: "Noch {n} Plätze frei" },
-    recommended: "Empfohlen",
+    labels: { starter: "Ideal zum Start", growth: "Am beliebtesten", pro: "Am umfassendsten" },
     standardSetup: "Einrichtung regulär",
     newYearSetup: "Einrichtung zum Neujahrspreis",
     oneTimeSetup: "einmalige Einrichtung",

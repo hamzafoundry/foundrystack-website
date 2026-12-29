@@ -95,7 +95,7 @@ export const en = {
     subtitle: "Lead systems for real estate. Start small and move up when you're ready.",
     banner: "New Year offer: 20% off setup and your first 12 months, for the first 10 clients, until {date}.",
     spots: { one: "{n} spot left", other: "{n} spots left" } as SpotsText,
-    recommended: "Recommended",
+    labels: { starter: "Best to start", growth: "Most popular", pro: "Most complete" },
     standardSetup: "Standard setup",
     newYearSetup: "New Year setup",
     oneTimeSetup: "one-time setup",

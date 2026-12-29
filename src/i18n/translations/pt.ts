@@ -95,7 +95,7 @@ export const pt: Translations = {
     subtitle: "Sistemas de leads para o setor imobiliário. Comece pequeno e avance quando estiver pronto.",
     banner: "Oferta de Ano Novo: 20% de desconto na configuração e nos seus primeiros 12 meses, para os primeiros 10 clientes, até {date}.",
     spots: { one: "Resta {n} vaga", other: "Restam {n} vagas" },
-    recommended: "Recomendado",
+    labels: { starter: "Ideal para começar", growth: "Mais popular", pro: "Mais completo" },
     standardSetup: "Configuração padrão",
     newYearSetup: "configuração de Ano Novo",
     oneTimeSetup: "configuração, pagamento único",

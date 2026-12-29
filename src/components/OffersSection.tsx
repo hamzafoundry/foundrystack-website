@@ -75,7 +75,7 @@ export const OffersSection: React.FC<OffersSectionProps> = ({ onContact }) => {
             const recommended = id === 'growth';
             return (
               <article key={id} className={`offer-card ${recommended ? 'offer-card-top' : ''}`}>
-                {recommended && <span className="offer-tag">{o.recommended}</span>}
+                <span className={`offer-tag ${recommended ? '' : 'offer-tag-soft'}`}>{o.labels[id]}</span>
                 <h3 className="type-heading text-[1.7rem]">{plan.name}</h3>
                 <p className="mt-1.5 text-ink-2 leading-normal">{plan.line}</p>
 

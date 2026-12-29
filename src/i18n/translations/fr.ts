@@ -95,7 +95,7 @@ export const fr: Translations = {
     subtitle: "Des systèmes de prospects pour l'immobilier. Commencez petit et passez à la suite quand vous êtes prêt.",
     banner: "Offre du Nouvel An : -20 % sur l'installation et vos 12 premiers mois, pour les 10 premiers clients, jusqu'au {date}.",
     spots: { one: "{n} place restante", other: "{n} places restantes" },
-    recommended: "Recommandé",
+    labels: { starter: "Idéal pour démarrer", growth: "Le plus populaire", pro: "Le plus complet" },
     standardSetup: "Installation standard",
     newYearSetup: "installation Nouvel An",
     oneTimeSetup: "installation, paiement unique",
