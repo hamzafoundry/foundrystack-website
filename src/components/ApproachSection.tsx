@@ -59,7 +59,7 @@ export const ApproachSection: React.FC = () => {
               <div className="ap-card">
                 <span className="flex items-center gap-2 text-white/90 text-sm">
                   <BarChart3 className="w-4 h-4 text-[#7db2ff] flex-none" />
-                  {t.hero.work.report}
+                  {a.card}
                 </span>
                 <span className="ap-status" data-live={live ? '1' : '0'}>
                   {live ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : <span className="ap-status-dot" />}

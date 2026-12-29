@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
 
   const links = [
     { id: 'ai-automation', name: t.nav.aiAutomation },
-    { id: 'services', name: t.nav.services },
+    { id: 'offers', name: t.nav.offers },
     { id: 'examples', name: t.nav.examples },
     { id: 'process', name: t.nav.howWeWork },
     { id: 'about', name: t.nav.about },

@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 // 'ai-automation' sits inside 'services', so it is checked first and wins while it is on screen
-const SECTION_IDS = ['home', 'ai-automation', 'services', 'examples', 'process', 'about', 'contact'];
+const SECTION_IDS = ['home', 'ai-automation', 'services', 'offers', 'examples', 'process', 'about', 'contact'];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const { t } = useLanguage();
@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
   const navLinks = [
     { name: t.nav.aiAutomation, id: 'ai-automation', flagship: true },
-    { name: t.nav.services, id: 'services' },
+    { name: t.nav.offers, id: 'offers' },
     { name: t.nav.examples, id: 'examples' },
     { name: t.nav.howWeWork, id: 'process' },
     { name: t.nav.about, id: 'about' },

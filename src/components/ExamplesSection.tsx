@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useReveal } from '../lib/useReveal';
 import { SectionHeader } from './SectionHeader';
 
-const KEYS = ['enquiries', 'invoices', 'report'] as const;
+const KEYS = ['leads', 'showings', 'followUps'] as const;
 
 /**
  * Before/after strips: the manual steps get crossed off one by one, then the single

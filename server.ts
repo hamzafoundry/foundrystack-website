@@ -243,7 +243,7 @@ async function startServer() {
         company: (company || "N/A").trim().slice(0, 100),
         email: email.trim().toLowerCase().slice(0, 150),
         phone: (phone || "N/A").trim().slice(0, 50),
-        projectType: (projectType || "Websites & Web Apps").trim().slice(0, 100),
+        projectType: (projectType || "Not sure yet").trim().slice(0, 100),
         description: description.trim().slice(0, 3000),
         budget: (budget || "Flexible").trim().slice(0, 100),
         status: "new",

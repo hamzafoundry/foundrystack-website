@@ -145,41 +145,36 @@
   line-height: 1.2;
 }
 
+/* These headlines are much longer: a smaller size keeps the button on the first screen of a laptop */
+@media (min-width: 1024px) {
+  #home h1:is(:lang(es), :lang(fr), :lang(pt)) {
+    font-size: clamp(2.5rem, 3.3vw, 3.25rem);
+  }
+}
+
 /* ------------------------------------------------------------------
-   Service cards: one anatomy for all four, the flagship larger and highlighted.
+   The AI & automation card.
    Shared motion token: 220ms cubic-bezier(.2,.8,.2,1) for every hover.
    In a layer so Tailwind utilities on the same elements still win.
    ------------------------------------------------------------------ */
 @layer components {
-  /* Closed: the three cards share a height and their buttons line up.
-     While one is open, the others keep their own height instead of stretching to match. */
-  .svc-grid:has(.svc-card:not(.svc-card-featured) .svc-toggle[aria-expanded="true"]) {
-    align-items: start;
-  }
-
+  /* z-index: above the snow (45), below the menu (50), like the offer cards */
   .svc-card {
     position: relative;
+    z-index: 46;
     display: flex;
     flex-direction: column;
     padding: 28px;
     border-radius: 6px;
     background: var(--color-surface);
-    border: 1px solid var(--color-line);
+    border: 1.5px solid rgba(0, 102, 255, 0.55);
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.06), 0 30px 70px -40px rgba(0, 102, 255, 0.6);
+    scroll-margin-top: 88px;
     transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .svc-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(0, 102, 255, 0.35);
-    box-shadow: 0 20px 44px -26px rgba(15, 27, 45, 0.4);
-  }
-
-  .svc-card-featured {
-    border: 1.5px solid rgba(0, 102, 255, 0.55);
-    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.06), 0 30px 70px -40px rgba(0, 102, 255, 0.6);
-  }
-
-  .svc-card-featured:hover {
     border-color: rgba(0, 102, 255, 0.8);
     box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.09), 0 34px 80px -38px rgba(0, 102, 255, 0.7);
   }
@@ -191,8 +186,8 @@
   }
 
   @media (min-width: 1024px) {
-    .svc-card-featured {
-      padding: 48px;
+    .svc-card {
+      padding: 40px;
     }
   }
 
@@ -213,19 +208,13 @@
   /* The agent from the hero, on its dark tile */
   .svc-glyph {
     flex: none;
-    width: 52px;
-    height: 52px;
-    padding: 9px;
+    width: 64px;
+    height: 64px;
+    padding: 11px;
     border-radius: 12px;
     background: #0a1424;
     box-shadow: inset 0 0 0 1px rgba(125, 178, 255, 0.22);
     transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .svc-card-featured .svc-glyph {
-    width: 64px;
-    height: 64px;
-    padding: 11px;
   }
 
   .svc-card:hover .svc-glyph {
@@ -244,7 +233,7 @@
     border-radius: 6px;
     background: #0a1424;
     color: rgba(255, 255, 255, 0.62);
-    font-size: 13px;
+    font-size: 14px;
     text-decoration: line-through;
     text-decoration-color: rgba(255, 255, 255, 0.45);
   }
@@ -267,7 +256,7 @@
     border-radius: 999px;
     background: var(--color-brand);
     color: #fff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
   }
 
@@ -320,7 +309,7 @@
     transform: scale(0.98);
   }
 
-  .svc-toggle {
+  .svc-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -332,16 +321,11 @@
     transition: color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .svc-toggle:hover {
+  .svc-link:hover {
     color: var(--color-ink);
   }
 
-  .svc-toggle[aria-expanded="true"] {
-    color: var(--color-brand-deep);
-  }
-
   .svc-how {
-    margin-top: 20px;
     padding: 20px;
     border-radius: 6px;
     background: var(--color-ground);
@@ -354,30 +338,379 @@
     }
   }
 
-  .svc-tool {
-    padding: 4px 10px;
-    border-radius: 3px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
+  .svc-how-start {
+    background: rgba(0, 102, 255, 0.06);
+    border-color: rgba(0, 102, 255, 0.25);
+  }
+
+  .svc-custom {
+    padding: 22px 24px;
+    border-radius: 6px;
+    background: #0a1424;
+    color: #fff;
+  }
+
+  .svc-custom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    color: #7db2ff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .svc-custom a:hover {
+    color: #fff;
+  }
+
+  .how-steps,
+  .start-steps {
+    display: grid;
+    gap: 18px;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink-2);
+  }
+
+  .how-steps b,
+  .start-steps b {
+    display: block;
     color: var(--color-ink);
-    font-size: 13px;
+    font-size: 17px;
   }
 
-  /* Unconfirmed placeholders: impossible to miss in review */
-  .svc-tool-placeholder,
-  .svc-placeholder {
-    background: #fff6db;
-    border: 1px dashed #c98a00;
-    color: #6b4a00;
+  .how-steps {
+    counter-reset: how;
   }
 
-  .svc-placeholder {
-    padding: 0 4px;
-    border-radius: 2px;
+  .how-steps li {
+    counter-increment: how;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
   }
 
-  /* ---------------- Examples: before -> after strips ---------------- */
+  .how-steps li::before {
+    content: counter(how);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #0a1424;
+    color: #7db2ff;
+    font-weight: 700;
+  }
+
+  .how-plans {
+    display: grid;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink-2);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .how-plans b {
+    color: var(--color-ink);
+  }
+
+  .start-steps {
+    counter-reset: start;
+  }
+
+  .start-steps li {
+    counter-increment: start;
+  }
+
+  .start-steps b::before {
+    content: counter(start) ". ";
+    color: var(--color-brand-deep);
+  }
+
+  @media (min-width: 1024px) {
+    .how-steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 40px;
+    }
+
+    .how-plans,
+    .start-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+  }
+
+  /* ---------------- Offers ---------------- */
+  .offers {
+    position: relative;
+    color: #fff;
+    background-color: #0a1424;
+    background-image: radial-gradient(900px 520px at 50% 62%, rgba(29, 78, 160, 0.38) 0%, rgba(10, 20, 36, 0) 70%), radial-gradient(700px 400px at 96% 0, rgba(110, 92, 255, 0.13) 0%, rgba(10, 20, 36, 0) 70%);
+  }
+
+  .offer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid rgba(61, 139, 255, 0.6);
+    border-radius: 999px;
+    background: rgba(0, 102, 255, 0.18);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background-color 200ms ease;
+  }
+
+  .offer-pill:hover {
+    background: rgba(0, 102, 255, 0.4);
+  }
+
+  /* Room for the pill and the banner before they are drawn (heights of the English text, which is
+     the only language with pre-built HTML). The class comes from the script in index.html. */
+  .offer-on .offer-pill-slot {
+    min-height: 61px;
+    margin-bottom: 26px;
+  }
+
+  .offer-on .offer-banner-slot {
+    margin-top: 36px;
+  }
+
+  /* Widths where the English pill fits on one line */
+  @media (min-width: 480px) and (max-width: 1023px), (min-width: 1216px) {
+    .offer-on .offer-pill-slot {
+      min-height: 41px;
+    }
+  }
+
+  .offer-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 28px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    background: var(--color-brand);
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 0 44px -10px rgba(0, 102, 255, 0.8);
+  }
+
+  /* 34px between stacked cards: a label never touches the card above */
+  .offer-grid {
+    display: grid;
+    gap: 34px;
+    align-items: stretch;
+    margin-top: 28px;
+  }
+
+  /* Above the snow (z-index 45), below the menu (50): no flake ever covers a price */
+  .offer-grid,
+  .offer-banner-slot {
+    position: relative;
+    z-index: 46;
+  }
+
+  .offer-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .offer-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .offer-card-top {
+    border: 1.5px solid #3d8bff;
+    box-shadow: 0 0 0 5px rgba(0, 102, 255, 0.25), 0 30px 80px -30px #0066ff;
+  }
+
+  .offer-tag {
+    position: absolute;
+    top: -15px;
+    inset-inline-start: 28px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Starter and Pro: same size as the blue label, the border takes 1px of the padding */
+  .offer-tag-soft {
+    padding: 3px 13px;
+    border: 1px solid #c3cedd;
+    background: #e3e9f1;
+    color: #0f1b2d;
+  }
+
+  .offer-price {
+    min-height: 92px;
+    margin-top: 16px;
+  }
+
+  .offer-on .offer-price {
+    min-height: 108px;
+  }
+
+  .offer-was {
+    color: var(--color-ink-3);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .offer-was s {
+    text-decoration-thickness: 1.5px;
+  }
+
+  .offer-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    font-size: 2.625rem;
+    font-weight: 800;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .offer-now small {
+    line-height: 1.5;
+    color: var(--color-ink-2);
+    font-size: 16px;
+    font-weight: 500;
+    font-variation-settings: "wdth" 100;
+    letter-spacing: 0;
+  }
+
+  .offer-month {
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .offer-list {
+    display: grid;
+    gap: 7px;
+    margin: 16px 0 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink-2);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .offer-list li {
+    display: flex;
+    gap: 12px;
+  }
+
+  .offer-list li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 9px;
+    background: var(--color-brand);
+  }
+
+  @media (min-width: 1024px) {
+    .offer-grid {
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .offer-card a {
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+
+  /* The outlined buttons have a 1px border: same room for the text as the filled one */
+  .offer-card .svc-cta-secondary {
+    padding-inline: 11px;
+  }
+
+  /* Longer languages: keep the whole card on a laptop screen without smaller text */
+  @media (min-width: 1200px) {
+    .offer-card:is(:lang(de), :lang(es), :lang(fr), :lang(pt)) a {
+      padding-block: 10px;
+      line-height: 1.25;
+    }
+
+    .offer-card:lang(pt) {
+      font-variation-settings: "wdth" 92;
+    }
+
+    .offer-card:lang(es) {
+      font-variation-settings: "wdth" 84;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .offer-on .offer-price {
+      min-height: 128px;
+    }
+
+    .offer-now small {
+      flex-basis: 100%;
+      margin-top: 4px;
+    }
+
+    .offer-card a {
+      padding-inline: 8px;
+      font-size: 15px;
+    }
+
+    .offer-card .svc-cta-secondary {
+      padding-inline: 7px;
+    }
+  }
+
+  /* Widths where the English monthly price takes two lines */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .offer-on .offer-price {
+      min-height: 152px;
+    }
+  }
+
+  @media (max-width: 385px) {
+    .offer-on .offer-card:not(:last-child) .offer-price {
+      min-height: 152px;
+    }
+  }
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* ---------------- Examples: before -> after strips (above the snow, below the menu) ---------------- */
   .ex-strip {
+    position: relative;
+    z-index: 46;
     padding: 24px;
     border-radius: 6px;
     background: var(--color-ground);
