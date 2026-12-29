@@ -1,17 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
+import { OffersSection } from './components/OffersSection';
 import { ExamplesSection } from './components/ExamplesSection';
 import { ApproachSection } from './components/ApproachSection';
 import { AboutSection } from './components/AboutSection';
 import { CtaBanner } from './components/CtaBanner';
 import { ContactSection, ProjectTypePreselect } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { SERVICE_LAYERS, ServiceId } from './components/serviceLayers';
+import { Snow } from './components/Snow';
+import { useOffer } from './lib/useOffer';
+
+/** Positions in t.contact.fields.projectTypeOptions */
+const ANSWERING_LEADS = 0;
+const SOMETHING_ELSE = 3;
 
 export default function App() {
   const [preselect, setPreselect] = useState<ProjectTypePreselect>({ index: 0, tick: 0 });
+
+  const offerOn = useOffer();
+  // index.html sets this class before the first paint; keep it right if the offer ends while the page is open
+  useEffect(() => {
+    document.documentElement.classList.toggle('offer-on', offerOn);
+  }, [offerOn]);
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -22,9 +34,14 @@ export default function App() {
     scrollTo('contact');
   };
 
-  const inquireService = (serviceId: ServiceId) => {
-    const layer = SERVICE_LAYERS.find((l) => l.id === serviceId);
-    scrollToContact(layer?.projectTypeIndex ?? 0);
+  const contactLink = (projectTypeIndex: number) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    scrollToContact(projectTypeIndex);
+  };
+
+  const seeOffers = (e: React.MouseEvent) => {
+    e.preventDefault();
+    scrollTo('offers');
   };
 
   return (
@@ -39,8 +56,9 @@ export default function App() {
       <Navbar onOpenContact={() => scrollToContact()} />
 
       <main className="flex-grow">
-        <Hero onDiscussProject={() => scrollToContact()} />
-        <ServicesSection onSelectService={inquireService} />
+        <Hero onDiscussProject={() => scrollToContact()} onSeeOffers={seeOffers} />
+        <ServicesSection onVideoCall={contactLink(ANSWERING_LEADS)} onCustomPlan={contactLink(SOMETHING_ELSE)} onSeeOffers={seeOffers} />
+        <OffersSection onContact={contactLink(ANSWERING_LEADS)} />
         <ExamplesSection />
         <ApproachSection />
         <AboutSection />
@@ -49,6 +67,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <Snow />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Loader2 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { en } from '../i18n/translations/en';
 import { SectionHeader } from './SectionHeader';
 
 export interface ProjectTypePreselect {
@@ -17,7 +18,6 @@ const EMAIL = 'hamza@foundrystack.net';
 
 const CHANNELS = [
   { key: 'email', value: EMAIL, href: `mailto:${EMAIL}` },
-  { key: 'whatsapp', value: '+212 766 057 959', href: 'https://wa.me/212766057959' },
   { key: 'instagram', value: '@foundrystack', href: 'https://instagram.com/foundrystack' },
   { key: 'linkedin', value: 'linkedin.com/company/foundrystack', href: 'https://linkedin.com/company/foundrystack' },
 ] as const;
@@ -62,7 +62,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselect }) => 
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, projectType: f.projectTypeOptions[projectTypeIndex] }),
+        // The choice is always sent in English, whatever language the visitor reads
+        body: JSON.stringify({ ...form, projectType: en.contact.fields.projectTypeOptions[projectTypeIndex] }),
       });
       const data = await res.json();
       // The server answers in English; visitors see our own message in their language instead.

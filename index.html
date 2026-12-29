@@ -18,10 +18,13 @@
           setTimeout(function () { r.classList.remove('lang-pending'); }, 4000);
         }
       } catch (e) {}
+      // While the offer is on, keep space for it before it is drawn, so the page never jumps.
+      // vite.config.ts fills in the end time from src/site-settings.ts.
+      if (Date.now() < __OFFER_ENDS_AT__) document.documentElement.classList.add('offer-on');
     </script>
     <style>.lang-pending #root { visibility: hidden; }</style>
-    <title>FoundryStack | AI automation and custom software for small businesses</title>
-    <meta name="description" content="We automate data entry, follow-ups and reports, build websites that bring enquiries, and connect your tools." />
+    <title>Foundry Stack | AI lead systems for real estate</title>
+    <meta name="description" content="We build AI systems that capture, check and follow up with every real estate lead, so no good lead is forgotten." />
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   </head>
   <body>
